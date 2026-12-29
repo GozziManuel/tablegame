@@ -5,16 +5,17 @@
 }
 
 body {
+  background: radial-gradient(circle at top, #2c241b 0%, #14100c 100%);
+  color: #f5e6c8;
+  font-family: "Inter", sans-serif;
+}
+.mainContainer {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at top, #2c241b 0%, #14100c 100%);
-  color: #f5e6c8;
-  font-family: "Inter", sans-serif;
   padding: 20px;
 }
-
 .container {
   text-align: center;
   width: 100%;

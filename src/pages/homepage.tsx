@@ -3,9 +3,9 @@ import "../index.css";
 
 function Homepage() {
   return (
-    <>
+    <main className="mainContainer">
       {" "}
-      <main className="container">
+      <div className="container">
         <div className="topLogo">
           <span className="leftspan"></span>
           <svg
@@ -14,9 +14,9 @@ function Homepage() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
             <rect width="18" height="18" x="3" y="3" rx="3" ry="3" />
             <path d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01" />
@@ -33,8 +33,8 @@ function Homepage() {
             Scheda Giocatore
           </NavLink>
         </div>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }
 

@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./index.css";
 import Homepage from "./pages/homepage";
 import Generator from "./pages/Generator";
+import Scheda from "./pages/Scheda";
 
 function App() {
   return (
@@ -9,7 +10,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Homepage />}></Route>
         <Route path="/Generator" element={<Generator />}></Route>
-        {/* <Route path="/" element={<Scheda />}></Route> */}
+        <Route path="/Scheda" element={<Scheda />}></Route>
       </Routes>
     </BrowserRouter>
   );

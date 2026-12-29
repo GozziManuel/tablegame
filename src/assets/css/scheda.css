@@ -1,0 +1,23 @@
+.inputContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.CardContainer {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  align-items: center;
+}
+/* Card */
+
+section {
+  margin-top: 50px;
+}
+.Card {
+  width: 130px;
+  height: 130px;
+  border: dashed white 1px;
+  cursor: pointer;
+}

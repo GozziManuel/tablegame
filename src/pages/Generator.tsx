@@ -47,6 +47,10 @@ const Domanda3 = new UniqueRandomPool(1, 4);
 
 //
 function Generator() {
+  // setSHOW
+
+  const [show, setShow] = useState(false);
+
   // errors
   const [error, setError] = useState(false);
 
@@ -58,11 +62,17 @@ function Generator() {
   const handleForm = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // handlerrors
-    if (formData.what === "") {
+    // If mission or question show buttons
+    if (formData.what === "Missione" || formData.what === "Domanda") {
+      setShow(true);
+    } else if (formData.what === "") {
+      // handlerrors
       setError(true);
+      setShow(false);
     } else {
       console.log(formData);
+      setShow(false);
+
       setError(false);
       switch (formData.what) {
         // MISSION
@@ -125,68 +135,74 @@ function Generator() {
   };
 
   return (
-    <div className="container">
-      <h1 className="title">Generatore</h1>
-      <form onSubmit={handleForm}>
-        <div className="selectContainer1">
-          {error && (
-            <div className="error">
-              <p>Seleziona cosa generare</p>
+    <main className="mainContainer">
+      <div className="container">
+        <h1 className="title">Generatore</h1>
+        <form onSubmit={handleForm}>
+          <div className="selectContainer1">
+            {error && (
+              <div className="error">
+                <p>Seleziona cosa generare</p>
+              </div>
+            )}
+            <label>Cosa Genero</label>
+            <select
+              name="what"
+              id=""
+              className="whatSelect"
+              onChange={(event: ChangeEvent<HTMLSelectElement>) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  what: String(event?.target.value),
+                }))
+              }
+              value={formData.what}
+            >
+              <option value="" disabled>
+                -- Seleziona --
+              </option>
+              <option value="Missione">Missione</option>
+              <option value="Domanda">Domanda</option>
+              <option value="Vincolo">Vincolo</option>
+            </select>
+          </div>
+          <div className="selectContainer1">
+            <label>Di che livello</label>
+
+            <select
+              name="lvl"
+              id=""
+              className="whatSelect"
+              value={formData.lvl}
+              onChange={(event: ChangeEvent<HTMLSelectElement>) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  lvl: Number(event?.target.value),
+                }))
+              }
+            >
+              <option value="" disabled>
+                -- Seleziona --
+              </option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+            <button className="btn" style={{ marginTop: "30px" }}>
+              Genera
+            </button>
+          </div>
+        </form>
+        <div className="generatorOutput">
+          {show && (
+            <div className="buttonContainers">
+              <button className="otherBtn YesButton">Giusto</button>
+              <button className="otherBtn NoButton">Sbagliato</button>
             </div>
           )}
-          <label>Cosa Genero</label>
-          <select
-            name="what"
-            id=""
-            className="whatSelect"
-            onChange={(event: ChangeEvent<HTMLSelectElement>) =>
-              setFormData((prev) => ({
-                ...prev,
-                what: String(event?.target.value),
-              }))
-            }
-            value={formData.what}
-          >
-            <option value="" disabled>
-              -- Seleziona --
-            </option>
-            <option value="Missione">Missione</option>
-            <option value="Domanda">Domanda</option>
-            <option value="Vincolo">Vincolo</option>
-          </select>
-        </div>
-        <div className="selectContainer1">
-          <label>Di che livello</label>
-
-          <select
-            name="lvl"
-            id=""
-            className="whatSelect"
-            value={formData.lvl}
-            onChange={(event: ChangeEvent<HTMLSelectElement>) =>
-              setFormData((prev) => ({
-                ...prev,
-                lvl: Number(event?.target.value),
-              }))
-            }
-          >
-            <option value="" disabled>
-              -- Seleziona --
-            </option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-          </select>
-          <button className="ConfirmButton">CONFIRM</button>
-        </div>
-      </form>
-      <div className="generatorOutput">
-        <div className="buttonContainers">
-          <button>Giusto</button>
-          <button>Sbagliato</button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
