@@ -15,9 +15,22 @@
 section {
   margin-top: 50px;
 }
+input {
+  height: 2.5rem;
+  font-size: 20px;
+}
 .Card {
   width: 130px;
   height: 130px;
   border: dashed white 1px;
   cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.insideText {
+  text-decoration: underline;
+  color: wheat;
+  text-align: center;
 }

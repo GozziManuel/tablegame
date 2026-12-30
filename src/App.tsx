@@ -3,16 +3,21 @@ import "./index.css";
 import Homepage from "./pages/homepage";
 import Generator from "./pages/Generator";
 import Scheda from "./pages/Scheda";
+import ObjectList from "./pages/ObjectList";
+import { MainContextProvider } from "./context/MainContext";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Homepage />}></Route>
-        <Route path="/Generator" element={<Generator />}></Route>
-        <Route path="/Scheda" element={<Scheda />}></Route>
-      </Routes>
-    </BrowserRouter>
+    <MainContextProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Homepage />}></Route>
+          <Route path="/Generator" element={<Generator />}></Route>
+          <Route path="/Scheda" element={<Scheda />}></Route>
+          <Route path="/objectList" element={<ObjectList />}></Route>
+        </Routes>
+      </BrowserRouter>
+    </MainContextProvider>
   );
 }
 

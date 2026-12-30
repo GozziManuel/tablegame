@@ -1,8 +1,13 @@
 import { Link } from "react-router-dom";
 import "../assets/css/scheda.css";
+import { useMainContext } from "../context/MainContext";
 
 //
 function Scheda() {
+  //
+  const { inv } = useMainContext();
+
+  //
   return (
     <main className="mainContainer" style={{ alignItems: "start" }}>
       <div>
@@ -21,10 +26,18 @@ function Scheda() {
           <h2 style={{ marginBottom: "30px" }}>Armi</h2>
           <div className="CardContainer">
             <Link className="Card" to={"/objectList"}>
-              <div></div>
+              <div>
+                <p className="insideText">
+                  {inv.mainWeapon === "" ? "Arma primaria" : ""}
+                </p>
+              </div>
             </Link>
             <Link className="Card" to={"/objectList"}>
-              <div></div>
+              <div>
+                <p className="insideText">
+                  {inv.mainWeapon === "" ? "Arma Secondaria" : ""}
+                </p>
+              </div>
             </Link>
           </div>
 
@@ -33,16 +46,32 @@ function Scheda() {
 
           <div className="CardContainer">
             <Link className="Card" to={"/objectList"}>
-              <div></div>
+              <div>
+                <p className="insideText">
+                  {inv.mainWeapon === "" ? "Accessorio 1" : ""}
+                </p>
+              </div>
             </Link>
             <Link className="Card" to={"/objectList"}>
-              <div></div>
+              <div>
+                <p className="insideText">
+                  {inv.mainWeapon === "" ? "Accessorio 2" : ""}
+                </p>
+              </div>
             </Link>
             <Link className="Card" to={"/objectList"}>
-              <div></div>
+              <div>
+                <p className="insideText">
+                  {inv.mainWeapon === "" ? "Accessorio 3" : ""}
+                </p>
+              </div>
             </Link>
             <Link className="Card" to={"/objectList"}>
-              <div></div>
+              <div>
+                <p className="insideText">
+                  {inv.mainWeapon === "" ? "Accessorio 4" : ""}
+                </p>
+              </div>
             </Link>
           </div>
         </section>
