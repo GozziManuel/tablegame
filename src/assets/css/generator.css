@@ -29,6 +29,12 @@ label {
   margin-top: 50px;
   padding: 20px;
 }
+
+.generatorResult {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
 /* errors */
 .error {
   color: white;

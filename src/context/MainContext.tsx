@@ -10,12 +10,15 @@ import {
 //
 interface MainContextType {
   inv: inventario;
+  changer: string;
   setInv: Dispatch<SetStateAction<inventario>>;
+  setChanger: Dispatch<SetStateAction<string>>;
 }
 
 //
 interface inventario {
   mainWeapon: string;
+  secondary: string;
   accessorio1: string;
   accessorio2: string;
   accessorio3: string;
@@ -33,9 +36,13 @@ interface inventario {
 const MainContext = createContext<MainContextType | null>(null);
 
 const MainContextProvider = ({ children }: { children: ReactNode }) => {
-  //   exports
+  // changer for objectlist
+  const [changer, setChanger] = useState("");
+
+  // inventario
   const [inv, setInv] = useState<inventario>({
     mainWeapon: "",
+    secondary: "",
     accessorio1: "",
     accessorio2: "",
     accessorio3: "",
@@ -49,7 +56,8 @@ const MainContextProvider = ({ children }: { children: ReactNode }) => {
     consumabile7: "",
     consumabile8: "",
   });
-  const value: MainContextType = { inv, setInv };
+  //   exports
+  const value: MainContextType = { inv, setInv, changer, setChanger };
   return <MainContext.Provider value={value}>{children}</MainContext.Provider>;
 };
 

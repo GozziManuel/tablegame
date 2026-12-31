@@ -5,7 +5,8 @@ import { useMainContext } from "../context/MainContext";
 //
 function Scheda() {
   //
-  const { inv } = useMainContext();
+  const { inv, setChanger, setInv } = useMainContext();
+  console.log(inv);
 
   //
   return (
@@ -25,55 +26,219 @@ function Scheda() {
           {/* Armi */}
           <h2 style={{ marginBottom: "30px" }}>Armi</h2>
           <div className="CardContainer">
-            <Link className="Card" to={"/objectList"}>
-              <div>
-                <p className="insideText">
-                  {inv.mainWeapon === "" ? "Arma primaria" : ""}
-                </p>
+            {/* arma 1 */}
+            <div className="Card" onClick={() => setChanger("mainWeapon")}>
+              <div
+                className="CloseButton"
+                onClick={() => setInv((prev) => ({ ...prev, mainWeapon: "" }))}
+              >
+                -
               </div>
-            </Link>
-            <Link className="Card" to={"/objectList"}>
               <div>
-                <p className="insideText">
-                  {inv.mainWeapon === "" ? "Arma Secondaria" : ""}
-                </p>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("mainWeapon")}
+                >
+                  {inv.mainWeapon === "" ? "Arma primaria" : inv.mainWeapon}
+                </Link>
               </div>
-            </Link>
+            </div>
+
+            {/* arma2 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() => setInv((prev) => ({ ...prev, secondary: "" }))}
+              >
+                -
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("secondary")}
+                >
+                  {inv.secondary === "" ? "Arma Secondaria" : inv.secondary}
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Accessori */}
           <h2 style={{ marginBottom: "30px", marginTop: "30px" }}>Accessori</h2>
 
           <div className="CardContainer">
-            <Link className="Card" to={"/objectList"}>
-              <div>
-                <p className="insideText">
-                  {inv.mainWeapon === "" ? "Accessorio 1" : ""}
-                </p>
+            {/* Accessorio 1 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() => setInv((prev) => ({ ...prev, accessorio1: "" }))}
+              >
+                -
               </div>
-            </Link>
-            <Link className="Card" to={"/objectList"}>
-              <div>
-                <p className="insideText">
-                  {inv.mainWeapon === "" ? "Accessorio 2" : ""}
-                </p>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("accessorio1")}
+                >
+                  {inv.accessorio1 === "" ? "Accessorio 1" : inv.accessorio1}
+                </Link>
               </div>
-            </Link>
-            <Link className="Card" to={"/objectList"}>
-              <div>
-                <p className="insideText">
-                  {inv.mainWeapon === "" ? "Accessorio 3" : ""}
-                </p>
+            </div>
+
+            {/* Accessorio 2 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() => setInv((prev) => ({ ...prev, accessorio2: "" }))}
+              >
+                -
               </div>
-            </Link>
-            <Link className="Card" to={"/objectList"}>
-              <div>
-                <p className="insideText">
-                  {inv.mainWeapon === "" ? "Accessorio 4" : ""}
-                </p>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("accessorio2")}
+                >
+                  {inv.accessorio2 === "" ? "Accessorio 2" : inv.accessorio2}
+                </Link>
               </div>
-            </Link>
+            </div>
+
+            {/* acc 3 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() => setInv((prev) => ({ ...prev, accessorio3: "" }))}
+              >
+                -
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("accessorio3")}
+                >
+                  {inv.accessorio3 === "" ? "Accessorio 3" : inv.accessorio3}
+                </Link>
+              </div>
+            </div>
+
+            {/* acc 4 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() => setInv((prev) => ({ ...prev, accessorio4: "" }))}
+              >
+                -
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("accessorio4")}
+                >
+                  {inv.accessorio4 === "" ? "Accessorio 4" : inv.accessorio4}
+                </Link>
+              </div>
+            </div>
           </div>
+
+          {/*  */}
+          {/*  */}
+          {/*  */}
+          {/*  */}
+          {/*  */}
+          {/* **********CONSUMABILI */}
+          <h2 style={{ marginBottom: "30px", marginTop: "30px" }}>
+            Consumabili
+          </h2>
+
+          <div className="CardContainer">
+            {/* Accessorio 1 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() =>
+                  setInv((prev) => ({ ...prev, consumabile1: "" }))
+                }
+              >
+                -
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("consumabile1")}
+                >
+                  {inv.consumabile1 === ""
+                    ? "Arma Secondaria"
+                    : inv.consumabile1}
+                </Link>
+              </div>
+            </div>
+
+            {/* Accessorio 2 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() => setInv((prev) => ({ ...prev, accessorio2: "" }))}
+              >
+                -
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("accessorio2")}
+                >
+                  {inv.accessorio2 === "" ? "Arma Secondaria" : inv.accessorio2}
+                </Link>
+              </div>
+            </div>
+
+            {/* acc 3 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() => setInv((prev) => ({ ...prev, accessorio3: "" }))}
+              >
+                -
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("accessorio3")}
+                >
+                  {inv.accessorio3 === "" ? "Arma Secondaria" : inv.accessorio3}
+                </Link>
+              </div>
+            </div>
+
+            {/* acc 4 */}
+            <div className="Card">
+              <div
+                className="CloseButton "
+                onClick={() => setInv((prev) => ({ ...prev, accessorio4: "" }))}
+              >
+                -
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <Link
+                  className="insideText"
+                  to={"/objectList"}
+                  onClick={() => setChanger("accessorio4")}
+                >
+                  {inv.accessorio4 === "" ? "Arma Secondaria" : inv.accessorio4}
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/*  */}
         </section>
       </div>
     </main>

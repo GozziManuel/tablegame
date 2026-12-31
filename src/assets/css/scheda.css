@@ -1,14 +1,16 @@
 .inputContainer {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 300px;
 }
 
 .CardContainer {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
-
   align-items: center;
+  width: 100%;
 }
 /* Card */
 
@@ -16,21 +18,58 @@ section {
   margin-top: 50px;
 }
 input {
+  width: 100%;
   height: 2.5rem;
   font-size: 20px;
 }
 .Card {
+  flex: 0 0 130px;
   width: 130px;
+  max-width: 100%;
   height: 130px;
   border: dashed white 1px;
-  cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
+}
+
+@media (max-width: 480px) {
+  .mainContainer {
+    overflow-x: hidden;
+  }
+
+  .mainContainer > div {
+    width: 100%;
+  }
+
+  .CardContainer {
+    gap: 12px;
+  }
+
+  .Card {
+    flex-basis: clamp(110px, 38vw, 130px);
+    width: clamp(110px, 38vw, 130px);
+    height: clamp(110px, 38vw, 130px);
+  }
 }
 
 .insideText {
   text-decoration: underline;
   color: wheat;
   text-align: center;
+}
+
+.CloseButton {
+  position: absolute;
+  background-color: rgb(168, 33, 33);
+  color: white;
+  padding: 6px;
+  transition: all 0.1s ease-in-out;
+  top: 5%;
+  cursor: pointer;
+  left: 83%;
+}
+.CloseButton:hover {
+  transform: scale(1.2);
 }

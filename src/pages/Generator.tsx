@@ -32,7 +32,9 @@ class UniqueRandomPool {
   }
 
   next(): number | null {
-    return this.pool.pop() ?? null;
+    const result = this.pool.pop() ?? null;
+    console.log("Risultato generatore:", result);
+    return result;
   }
 }
 
@@ -40,7 +42,9 @@ class UniqueRandomPool {
 const Mission1 = new UniqueRandomPool(1, 4);
 const Mission2 = new UniqueRandomPool(1, 4);
 const Mission3 = new UniqueRandomPool(1, 4);
-const Vincoli = new UniqueRandomPool(1, 4);
+const Vincoli1 = new UniqueRandomPool(1, 4);
+const Vincoli2 = new UniqueRandomPool(1, 4);
+const Vincoli3 = new UniqueRandomPool(1, 4);
 const Domanda1 = new UniqueRandomPool(1, 4);
 const Domanda2 = new UniqueRandomPool(1, 4);
 const Domanda3 = new UniqueRandomPool(1, 4);
@@ -56,82 +60,80 @@ function Generator() {
 
   // formdata
   const [formData, setFormData] = useState<formData>({ what: "", lvl: 1 });
+  const [output, setOutput] = useState<string | number | null>(null);
 
-  //
-  //
   const handleForm = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    // If mission or question show buttons
-    if (formData.what === "Missione" || formData.what === "Domanda") {
-      setShow(true);
-    } else if (formData.what === "") {
-      // handlerrors
+    if (formData.what === "") {
       setError(true);
       setShow(false);
-    } else {
-      console.log(formData);
-      setShow(false);
-
-      setError(false);
-      switch (formData.what) {
-        // MISSION
-        case "Missione":
-          switch (formData.lvl) {
-            // MISSION 1
-            case 1:
-              const mission1 = Mission1.next();
-              console.log(mission1);
-
-              break;
-
-            // MISSION 2
-            case 2:
-              const mission2 = Mission2.next();
-              console.log(mission2);
-
-              break;
-
-            // MISSION 3
-            case 3:
-              const mission3 = Mission3.next();
-              console.log(mission3);
-
-              break;
-          }
-          break;
-
-        // VINCOLO
-        case "Vicolo":
-          const vincolo = Vincoli.next();
-          console.log(vincolo);
-
-          break;
-        case "Domanda":
-          switch (formData.lvl) {
-            // DOMANDA 1
-            case 1:
-              const domanda1 = Domanda1.next();
-              console.log(domanda1);
-
-              break;
-
-            // DOMANDA 2
-            case 2:
-              const domanda2 = Domanda2.next();
-              console.log(domanda2);
-
-              break;
-
-            // DOMANDA 3
-            case 3:
-              const domanda3 = Domanda3.next();
-              console.log(domanda3);
-
-              break;
-          }
-      }
+      setOutput(null);
+      return;
     }
+
+    setError(false);
+    let generatedResult: number | null = null;
+
+    switch (formData.what) {
+      case "Missione":
+        if (formData.lvl === 1) {
+          // missione1
+          const missione1 = Mission1.next();
+
+          if (missione1 !== null) {
+            // console.log(missioni1[missione1 - 1]);
+          } else {
+            setOutput("Finiti i risultati");
+          }
+          break;
+        } else if (formData.lvl === 2) {
+          //
+          // missione2
+          const missione1 = Mission1.next();
+
+          if (missione1 !== null) {
+            // console.log(missioni1[missione1 - 1]);
+          } else {
+            setOutput("Finiti i risultati");
+          }
+          break;
+        } else {
+          // missione3
+          const missione1 = Mission1.next();
+
+          if (missione1 !== null) {
+            // console.log(missioni1[missione1 - 1]);
+          } else {
+            setOutput("Finiti i risultati");
+          }
+          break;
+        }
+        break;
+      case "Vincolo":
+        if (formData.lvl === 1) {
+          generatedResult = Vincoli1.next();
+        } else if (formData.lvl === 2) {
+          generatedResult = Vincoli2.next();
+        } else {
+          generatedResult = Vincoli3.next();
+        }
+        break;
+      case "Domanda":
+        if (formData.lvl === 1) {
+          generatedResult = Domanda1.next();
+        } else if (formData.lvl === 2) {
+          generatedResult = Domanda2.next();
+        } else {
+          generatedResult = Domanda3.next();
+        }
+        break;
+    }
+
+    console.log("Risultato finale:", generatedResult);
+    setOutput(
+      generatedResult === null ? "Finiti i risultati" : generatedResult,
+    );
+    setShow(formData.what === "Missione" || formData.what === "Domanda");
   };
 
   return (
@@ -194,6 +196,7 @@ function Generator() {
           </div>
         </form>
         <div className="generatorOutput">
+          {output !== null && <p className="generatorResult">{output}</p>}
           {show && (
             <div className="buttonContainers">
               <button className="otherBtn YesButton">Giusto</button>
